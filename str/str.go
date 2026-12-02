@@ -204,6 +204,7 @@ var irregular = [][2]string{
 	{"person", "people"}, {"child", "children"}, {"man", "men"}, {"woman", "women"},
 	{"mouse", "mice"}, {"foot", "feet"}, {"tooth", "teeth"}, {"goose", "geese"},
 	{"status", "statuses"}, {"alias", "aliases"}, {"bus", "buses"},
+	{"quiz", "quizzes"},
 	{"cargo", "cargoes"}, {"domino", "dominoes"}, {"echo", "echoes"}, {"embargo", "embargoes"},
 	{"hero", "heroes"}, {"mosquito", "mosquitoes"}, {"potato", "potatoes"}, {"tomato", "tomatoes"},
 	{"tornado", "tornadoes"}, {"torpedo", "torpedoes"}, {"veto", "vetoes"}, {"volcano", "volcanoes"},
@@ -254,7 +255,7 @@ func singularOf(word string) string {
 		return stem + "ie"
 	}
 	for _, rule := range [][2]string{
-		{"ies", "y"}, {"yses", "ysis"}, {"sses", "ss"}, {"ches", "ch"}, {"shes", "sh"}, {"xes", "x"}, {"ss", "ss"}, {"us", "us"}, {"is", "is"}, {"s", ""},
+		{"ies", "y"}, {"yses", "ysis"}, {"sses", "ss"}, {"ches", "ch"}, {"shes", "sh"}, {"xes", "x"}, {"zzes", "zz"}, {"tzes", "tz"}, {"ss", "ss"}, {"us", "us"}, {"is", "is"}, {"s", ""},
 	} {
 		if stem, ok := strings.CutSuffix(word, rule[0]); ok && stem != "" {
 			return stem + rule[1]
