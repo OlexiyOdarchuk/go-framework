@@ -3,6 +3,7 @@ package terminal
 import (
 	"io"
 	"strings"
+	"unicode/utf8"
 
 	"golang.org/x/term"
 )
@@ -235,9 +236,9 @@ func wrap(text string, width int) []string {
 				if line != "" {
 					line += " "
 				}
-				runes := []rune(word)
-				lines, line = append(lines, line+string(runes[:room])), ""
-				words = append([]string{string(runes[room:])}, words...)
+				head, tail := cutColumns(word, room)
+				lines, line = append(lines, line+head), ""
+				words = append([]string{tail}, words...)
 			default:
 				lines, line = append(lines, line), word
 				full()
@@ -249,6 +250,22 @@ func wrap(text string, width int) []string {
 	}
 
 	return lines
+}
+
+// cutColumns splits text after as many characters as fit in columns, and
+// after its first character when none does.
+func cutColumns(text string, columns int) (head, tail string) {
+	used := 0
+	for i, r := range text {
+		if used += runeWidth(r); used > columns {
+			if i == 0 {
+				i = utf8.RuneLen(r)
+			}
+			return text[:i], text[i:]
+		}
+	}
+
+	return text, ""
 }
 
 // pad returns text with spaces after it to fill width columns.

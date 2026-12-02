@@ -10,9 +10,9 @@ import (
 	"regexp"
 	"strings"
 	"time"
-	"unicode/utf8"
 
 	"golang.org/x/term"
+	"golang.org/x/text/width"
 )
 
 // Colors are the colors a stream can show.
@@ -191,5 +191,21 @@ func StripEscapes(text string) string {
 // Width returns how many columns text takes on a terminal, leaving out
 // its escape sequences.
 func Width(text string) int {
-	return utf8.RuneCountInString(StripEscapes(text))
+	columns := 0
+	for _, r := range StripEscapes(text) {
+		columns += runeWidth(r)
+	}
+
+	return columns
+}
+
+// runeWidth returns how many columns r takes: two for wide characters, such
+// as those of Chinese, Japanese, and Korean, and one for the rest.
+func runeWidth(r rune) int {
+	switch width.LookupRune(r).Kind() {
+	case width.EastAsianWide, width.EastAsianFullwidth:
+		return 2
+	}
+
+	return 1
 }

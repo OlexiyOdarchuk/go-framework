@@ -129,3 +129,25 @@ func TestDevNullIsNotATerminal(t *testing.T) {
 		t.Errorf("Detect(os.DevNull) = %v, want Plain", got)
 	}
 }
+
+func TestATableMeasuresWideCharactersInColumns(t *testing.T) {
+	want := "" +
+		"┌────────┬────────┐\n" +
+		"│ Name   ┆ Status │\n" +
+		"╞════════╪════════╡\n" +
+		"│ 日本語 ┆ ok     │\n" +
+		"└────────┴────────┘\n"
+	if got := Boxed([]string{"Name", "Status"}, [][]string{{"日本語", "ok"}}, 0); got != want {
+		t.Errorf("the table is:\n%s\nwant:\n%s", got, want)
+	}
+
+	// Each of these characters takes two columns, so the text wraps to fit
+	// the 8 columns left at 12.
+	want = "" +
+		"ID  Text\n" +
+		"1   日本語の\n" +
+		"    テキスト\n"
+	if got := Table([]string{"ID", "Text"}, [][]string{{"1", "日本語のテキスト"}}, Plain, 12); got != want {
+		t.Errorf("the table at 12 columns is:\n%s\nwant:\n%s", got, want)
+	}
+}
