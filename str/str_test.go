@@ -152,6 +152,12 @@ func TestPlurals(t *testing.T) {
 		}
 	}
 
+	for _, plural := range plurals {
+		if got := str.Plural(plural); got != plural {
+			t.Errorf("Plural(%q) = %q, want it unchanged", plural, got)
+		}
+	}
+
 	singulars := map[string]string{
 		"abuses":      "abuse",
 		"omnibuses":   "omnibus",

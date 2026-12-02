@@ -224,6 +224,14 @@ var irregular = [][2]string{
 var uncountable = []string{"data", "equipment", "fish", "information", "media", "metadata", "news", "series", "sheep", "species", "staff"}
 
 func pluralOf(word string) string {
+	if singular := singularOf(word); singular != word && pluralForm(singular) == word {
+		return word
+	}
+
+	return pluralForm(word)
+}
+
+func pluralForm(word string) string {
 	if slices.Contains(uncountable, word) {
 		return word
 	}
