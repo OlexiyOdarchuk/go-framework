@@ -240,6 +240,9 @@ func singularOf(word string) string {
 			return strings.TrimSuffix(word, pair[1]) + pair[0]
 		}
 	}
+	if stem, ok := strings.CutSuffix(word, "ies"); ok && keepsIE(stem) {
+		return stem + "ie"
+	}
 	for _, rule := range [][2]string{
 		{"ies", "y"}, {"yses", "ysis"}, {"sses", "ss"}, {"ches", "ch"}, {"shes", "sh"}, {"xes", "x"}, {"ss", "ss"}, {"us", "us"}, {"is", "is"}, {"s", ""},
 	} {
@@ -249,6 +252,22 @@ func singularOf(word string) string {
 	}
 
 	return word
+}
+
+// ieEndings and ieStems pick out the words whose singular keeps "ie" before
+// the "s", such as "cookies" and "calories", as the pluralize library does.
+var (
+	ieEndings = []string{"dg", "ss", "ois", "lk", "ok", "wn", "mb", "th", "ch", "ec", "oal", "is", "ck", "ix", "sser", "ts", "wb"}
+	ieStems   = []string{
+		"l", "t", "neckt", "crosst", "hogt", "aunt", "coll", "faer", "food", "gen", "goon", "group",
+		"hipp", "junk", "vegg", "p", "porkp", "charl", "calor", "cut", "mov",
+	}
+)
+
+func keepsIE(stem string) bool {
+	return slices.Contains(ieStems, stem) || slices.ContainsFunc(ieEndings, func(ending string) bool {
+		return strings.HasSuffix(stem, ending)
+	})
 }
 
 // matchCase gives word the case of like: all capitals, a capital first, or

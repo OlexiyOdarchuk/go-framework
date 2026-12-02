@@ -99,6 +99,12 @@ func TestPlurals(t *testing.T) {
 	plurals := map[string]string{
 		"post":        "posts",
 		"category":    "categories",
+		"city":        "cities",
+		"movie":       "movies",
+		"cookie":      "cookies",
+		"zombie":      "zombies",
+		"calorie":     "calories",
+		"pie":         "pies",
 		"day":         "days",
 		"box":         "boxes",
 		"status":      "statuses",
