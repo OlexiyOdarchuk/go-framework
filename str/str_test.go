@@ -116,6 +116,10 @@ func TestPlurals(t *testing.T) {
 		"news":        "news",
 		"BlogPost":    "BlogPosts",
 		"blog_post":   "blog_posts",
+		"hero":        "heroes",
+		"potato":      "potatoes",
+		"photo":       "photos",
+		"video":       "videos",
 		"campus":      "campuses",
 		"bonus":       "bonuses",
 		"virus":       "viruses",
@@ -134,15 +138,16 @@ func TestPlurals(t *testing.T) {
 	}
 
 	singulars := map[string]string{
-		"abuses":    "abuse",
-		"omnibuses": "omnibus",
-		"alias":     "alias",
-		"gas":       "gas",
-		"status":    "status",
-		"canvas":    "canvas",
-		"surpluses": "surplus",
-		"excuses":   "excuse",
-		"causes":    "cause",
+		"abuses":      "abuse",
+		"omnibuses":   "omnibus",
+		"alias":       "alias",
+		"gas":         "gas",
+		"status":      "status",
+		"canvas":      "canvas",
+		"surpluses":   "surplus",
+		"excuses":     "excuse",
+		"causes":      "cause",
+		"superheroes": "superhero",
 	}
 	for plural, word := range singulars {
 		if got := str.Singular(plural); got != word {
