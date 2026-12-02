@@ -204,6 +204,7 @@ var irregular = [][2]string{
 	{"person", "people"}, {"child", "children"}, {"man", "men"}, {"woman", "women"},
 	{"mouse", "mice"}, {"foot", "feet"}, {"tooth", "teeth"}, {"goose", "geese"},
 	{"status", "statuses"}, {"alias", "aliases"}, {"bus", "buses"},
+	{"atlas", "atlases"}, {"bias", "biases"}, {"canvas", "canvases"}, {"gas", "gases"}, {"lens", "lenses"},
 }
 
 var uncountable = []string{"data", "equipment", "fish", "information", "media", "metadata", "news", "series", "sheep", "species", "staff"}
@@ -238,6 +239,9 @@ func singularOf(word string) string {
 	for _, pair := range irregular {
 		if endsWithWord(word, pair[1]) {
 			return strings.TrimSuffix(word, pair[1]) + pair[0]
+		}
+		if endsWithWord(word, pair[0]) {
+			return word
 		}
 	}
 	if stem, ok := strings.CutSuffix(word, "ies"); ok && keepsIE(stem) {
