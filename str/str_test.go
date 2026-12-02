@@ -116,6 +116,11 @@ func TestPlurals(t *testing.T) {
 		"news":        "news",
 		"BlogPost":    "BlogPosts",
 		"blog_post":   "blog_posts",
+		"criterion":   "criteria",
+		"phenomenon":  "phenomena",
+		"crisis":      "crises",
+		"thesis":      "theses",
+		"matrix":      "matrices",
 		"menu":        "menus",
 		"guru":        "gurus",
 		"wolf":        "wolves",
@@ -163,6 +168,8 @@ func TestPlurals(t *testing.T) {
 		"bookshelves": "bookshelf",
 		"olives":      "olive",
 		"submenus":    "submenu",
+		"hypotheses":  "hypothesis",
+		"parentheses": "parenthesis",
 	}
 	for plural, word := range singulars {
 		if got := str.Singular(plural); got != word {
