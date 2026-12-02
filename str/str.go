@@ -61,7 +61,7 @@ func mapFirst(s string, change func(rune) rune) string {
 // words suitable for a heading. For example, both "EmailNotificationSent" and
 // "email_notification_sent" become "Email Notification Sent".
 func Headline(s string) string {
-	words := split(s)
+	words := splitWords(s, true)
 	for i, word := range words {
 		words[i] = UpperFirst(strings.ToLower(word))
 	}
@@ -269,15 +269,25 @@ func matchCase(word, like string) string {
 // are all "blog" and "post". Capitals in a row stay together, so "UserID"
 // is "User" and "ID".
 func split(s string) []string {
+	return splitWords(s, false)
+}
+
+// splitWords is split, optionally keeping an apostrophe between two letters
+// inside its word, as in "don't" and "O'Neil".
+func splitWords(s string, apostrophes bool) []string {
 	var words []string
 	var word []rune
 	runes := []rune(s)
 	for i, r := range runes {
+		if apostrophes && isApostrophe(r) && len(word) > 0 && i+1 < len(runes) && isWordRune(runes[i+1]) {
+			word = append(word, r)
+			continue
+		}
 		if !isWordRune(r) {
 			words, word = flush(words, word), nil
 			continue
 		}
-		startsWord := unicode.IsUpper(r) && i > 0 && len(word) > 0 &&
+		startsWord := unicode.IsUpper(r) && i > 0 && len(word) > 0 && !isApostrophe(runes[i-1]) &&
 			(unicode.IsLower(runes[i-1]) || unicode.IsDigit(runes[i-1]) || i+1 < len(runes) && unicode.IsLower(runes[i+1]))
 		if startsWord {
 			words, word = flush(words, word), nil
@@ -306,4 +316,8 @@ func joinLower(words []string, separator string) string {
 
 func isWordRune(r rune) bool {
 	return unicode.IsLetter(r) || unicode.IsDigit(r)
+}
+
+func isApostrophe(r rune) bool {
+	return r == '\'' || r == '’'
 }
