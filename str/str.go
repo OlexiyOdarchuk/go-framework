@@ -204,6 +204,9 @@ var irregular = [][2]string{
 	{"person", "people"}, {"child", "children"}, {"man", "men"}, {"woman", "women"},
 	{"mouse", "mice"}, {"foot", "feet"}, {"tooth", "teeth"}, {"goose", "geese"},
 	{"status", "statuses"}, {"alias", "aliases"}, {"bus", "buses"},
+	{"bonus", "bonuses"}, {"campus", "campuses"}, {"census", "censuses"}, {"chorus", "choruses"},
+	{"circus", "circuses"}, {"focus", "focuses"}, {"minus", "minuses"}, {"plus", "pluses"},
+	{"prospectus", "prospectuses"}, {"sinus", "sinuses"}, {"virus", "viruses"}, {"walrus", "walruses"},
 	{"atlas", "atlases"}, {"bias", "biases"}, {"canvas", "canvases"}, {"gas", "gases"}, {"lens", "lenses"},
 }
 
