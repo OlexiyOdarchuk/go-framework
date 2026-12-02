@@ -213,7 +213,7 @@ func pluralOf(word string) string {
 		return word
 	}
 	for _, pair := range irregular {
-		if word == pair[0] || len(pair[0]) > 3 && strings.HasSuffix(word, pair[0]) {
+		if endsWithWord(word, pair[0]) {
 			return strings.TrimSuffix(word, pair[0]) + pair[1]
 		}
 	}
@@ -236,7 +236,7 @@ func singularOf(word string) string {
 		return word
 	}
 	for _, pair := range irregular {
-		if word == pair[1] || len(pair[1]) > 3 && strings.HasSuffix(word, pair[1]) {
+		if endsWithWord(word, pair[1]) {
 			return strings.TrimSuffix(word, pair[1]) + pair[0]
 		}
 	}
@@ -252,6 +252,14 @@ func singularOf(word string) string {
 	}
 
 	return word
+}
+
+// endsWithWord reports whether word is part, or a compound that ends in
+// it, as "salespeople" ends in "people". The part must be longer than three
+// letters and follow at least three others, so "human" doesn't end in "man"
+// and "abuses" doesn't end in "buses".
+func endsWithWord(word, part string) bool {
+	return word == part || len(part) > 3 && len(word)-len(part) >= 3 && strings.HasSuffix(word, part)
 }
 
 // ieEndings and ieStems pick out the words whose singular keeps "ie" before

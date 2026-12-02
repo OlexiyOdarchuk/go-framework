@@ -126,6 +126,16 @@ func TestPlurals(t *testing.T) {
 		}
 	}
 
+	singulars := map[string]string{
+		"abuses":    "abuse",
+		"omnibuses": "omnibus",
+	}
+	for plural, word := range singulars {
+		if got := str.Singular(plural); got != word {
+			t.Errorf("Singular(%q) = %q, want %q", plural, got, word)
+		}
+	}
+
 	for _, singular := range []string{"house", "bus", "mouse", "series", "address"} {
 		if got := str.Singular(str.Plural(singular)); got != singular {
 			t.Errorf("Singular(Plural(%q)) = %q", singular, got)
