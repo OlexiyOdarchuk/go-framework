@@ -753,6 +753,35 @@ func (f *changeAvatar) Rules() validation.Rules {
 	return validation.For(f, rule.Field(&f.Avatar, rule.Max(2)))
 }
 
+type changePicture struct {
+	Picture *web.Upload `json:"picture"`
+}
+
+func (f *changePicture) Rules() validation.Rules {
+	return validation.For(f, rule.Field(&f.Picture, rule.Image))
+}
+
+// An animated PNG is a PNG whose acTL chunk comes before its image data, so
+// it's an image as a still PNG is.
+func TestAnAnimatedPNGIsAnImage(t *testing.T) {
+	c := client(t, func(r *web.Request) *web.Response {
+		form, err := r.Validate[changePicture]()
+		if err != nil {
+			return web.Fail(err)
+		}
+
+		return web.Text(form.Picture.Name)
+	}).WithHeader("Accept", "application/json")
+
+	apng := []byte("\x89PNG\r\n\x1a\n" +
+		"\x00\x00\x00\x0dIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15\xc4\x89" +
+		"\x00\x00\x00\x08acTL\x00\x00\x00\x02\x00\x00\x00\x00\xf3\x8d\x93\x70" +
+		"\x00\x00\x00\x00IEND\xae\x42\x60\x82")
+	c.Upload("/", nil, webtest.File{Field: "picture", Name: "wave.png", Content: apng}).
+		AssertOK().
+		AssertSee("wave.png")
+}
+
 func TestAFieldForOneUploadTakesOnlyOne(t *testing.T) {
 	c := client(t, func(r *web.Request) *web.Response {
 		form, err := r.Validate[changeAvatar]()
